@@ -1,4 +1,4 @@
-package com.example.playlist_maker_android_gedievkarim.ui
+package com.example.playlist_maker_android_gedievkarim.ui.activity
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity

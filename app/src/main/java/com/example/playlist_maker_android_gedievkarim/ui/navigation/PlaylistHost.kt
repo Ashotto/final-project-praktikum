@@ -7,7 +7,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.playlist_maker_android_gedievkarim.ui.search.SearchScreen
 import com.example.playlist_maker_android_gedievkarim.ui.setting.SettingsScreen
-import com.example.playlist_maker_android_gedievkarim.ui.MainScreen
+import com.example.playlist_maker_android_gedievkarim.ui.activity.MainScreen
 
 @Composable
 fun PlaylistHost(
