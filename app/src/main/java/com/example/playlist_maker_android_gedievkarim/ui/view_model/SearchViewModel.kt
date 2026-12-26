@@ -1,10 +1,14 @@
 package com.example.playlist_maker_android_gedievkarim.ui.view_model
 
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY
 import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import com.example.playlist_maker_android_gedievkarim.MyApplication
 import com.example.playlist_maker_android_gedievkarim.domain.api.TracksRepository
 import com.example.playlist_maker_android_gedievkarim.domain.model.Track
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -25,11 +29,15 @@ class SearchViewModel(
     val searchScreenState: StateFlow<SearchState> = _searchScreenState.asStateFlow()
 
     fun searchTracks(query: String) {
-        viewModelScope.launch(Dispatchers.IO) {
+        viewModelScope.launch {
             _searchScreenState.value = SearchState.Searching
             try {
                 val result = trackRepository.searchTracksContains(query)
-                _searchScreenState.value = SearchState.Success(result)
+                _searchScreenState.value = if (result.isNotEmpty()) {
+                    SearchState.Success(result)
+                } else {
+                    SearchState.Fail("Ничего не найдено")
+                }
             } catch (e: Exception) {
                 _searchScreenState.value = SearchState.Fail("Ошибка при поиске: ${e.message}")
             }
