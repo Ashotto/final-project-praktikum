@@ -22,11 +22,6 @@
             </intent-filter>
         </activity>
 
-        <activity
-            android:name=".ui.activity.TrackActivity"
-            android:exported="false"
-            android:theme="@style/Theme.PlaylistmakerandroidGedievKarim" />
-
     </application>
 
 </manifest>

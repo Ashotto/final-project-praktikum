@@ -53,7 +53,10 @@ fun PlaylistHost(
             val trackId = backStackEntry.arguments?.getLong("trackId") ?: 0L
             val track = searchViewModel.findTrackById(trackId)
             if (track != null) {
-                DetailsScreen(track = track)
+                DetailsScreen(
+                    track = track,
+                    onBackClick = { navController.popBackStack() }
+                )
             }
         }
 
