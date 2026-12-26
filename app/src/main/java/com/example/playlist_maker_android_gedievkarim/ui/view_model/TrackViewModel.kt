@@ -1,28 +1,38 @@
 package com.example.playlist_maker_android_gedievkarim.ui.view_model
 
-import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY
+import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.playlist_maker_android_gedievkarim.MyApplication
 import com.example.playlist_maker_android_gedievkarim.domain.api.TrackSearchInteractor
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
 
 class TrackViewModel(
-    private val trackId: String,
     private val tracksInteractor: TrackSearchInteractor,
 ) : ViewModel() {
 
+    private var _loadingStateFlow = MutableStateFlow(true)
+    fun getLoadingStateFlow(): StateFlow<Boolean> = _loadingStateFlow.asStateFlow()
+
     init {
-        Log.d("TEST", "init!: $trackId")
+        viewModelScope.launch {
+            tracksInteractor.loadSomeData()
+            _loadingStateFlow.value = false
+        }
     }
 
     companion object {
-        fun getViewModelFactory(trackId: String): ViewModelProvider.Factory = viewModelFactory {
+        fun getViewModelFactory(): ViewModelProvider.Factory = viewModelFactory {
             initializer {
-                val interactor = (this[APPLICATION_KEY] as MyApplication).provideTrackSearchInteractor()
-                TrackViewModel(trackId, interactor)
+                val interactor =
+                    (this[APPLICATION_KEY] as MyApplication).provideTrackSearchInteractor()
+                TrackViewModel(interactor)
             }
         }
     }

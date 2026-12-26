@@ -5,6 +5,7 @@ import com.example.playlist_maker_android_gedievkarim.data.dto.TracksSearchReque
 import com.example.playlist_maker_android_gedievkarim.data.dto.TracksSearchResponse
 import com.example.playlist_maker_android_gedievkarim.domain.api.TracksRepository
 import com.example.playlist_maker_android_gedievkarim.domain.model.Track
+import kotlinx.coroutines.delay
 
 class TracksRepositoryImpl(private val networkClient: NetworkClient) : TracksRepository {
 
@@ -20,5 +21,10 @@ class TracksRepositoryImpl(private val networkClient: NetworkClient) : TracksRep
         } else {
             return emptyList()
         }
+    }
+
+    override suspend fun loadSomeData(): List<Track> {
+        delay(5000L)
+        return emptyList()
     }
 }
