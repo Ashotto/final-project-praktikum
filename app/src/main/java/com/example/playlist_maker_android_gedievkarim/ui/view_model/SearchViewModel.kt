@@ -54,13 +54,4 @@ class SearchViewModel(
     fun clearSearch() {
         _searchScreenState.value = SearchState.Initial
     }
-
-    companion object {
-        fun getViewModelFactory(): ViewModelProvider.Factory = viewModelFactory {
-            initializer {
-                val repository = (this[APPLICATION_KEY] as MyApplication).getTracksRepository()
-                SearchViewModel(repository)
-            }
-        }
-    }
 }

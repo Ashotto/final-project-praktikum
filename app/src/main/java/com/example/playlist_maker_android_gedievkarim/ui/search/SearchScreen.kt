@@ -49,6 +49,7 @@ import com.example.playlist_maker_android_gedievkarim.ui.view_model.SearchState
 import com.example.playlist_maker_android_gedievkarim.ui.view_model.SearchViewModel
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.IconButton
+import androidx.compose.foundation.background
 
 @Composable
 fun SearchScreen(
@@ -64,6 +65,7 @@ fun SearchScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .background(Color.White)
             .padding(horizontal = 16.dp)
     ) {
         Row(
