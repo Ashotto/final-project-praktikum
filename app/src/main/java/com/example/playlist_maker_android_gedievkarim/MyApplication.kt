@@ -8,7 +8,8 @@ import com.example.playlist_maker_android_gedievkarim.domain.api.TracksRepositor
 import com.example.playlist_maker_android_gedievkarim.domain.impl.TrackSearchInteractorImpl
 
 class MyApplication : Application() {
-    private fun getTracksRepository(): TracksRepository {
+
+    fun getTracksRepository(): TracksRepository {
         return TracksRepositoryImpl(RetrofitNetworkClient())
     }
 

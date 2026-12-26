@@ -27,4 +27,14 @@ class TracksRepositoryImpl(private val networkClient: NetworkClient) : TracksRep
         delay(5000L)
         return emptyList()
     }
+
+    override suspend fun loadTrackDetail(trackId: Long): Track {
+        delay(3000L)
+        return Track(
+            id = trackId,
+            trackName = "Test Track",
+            artistName = "Test Artist",
+            trackTime = "3:45"
+        )
+    }
 }
