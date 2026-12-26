@@ -1,10 +1,13 @@
-package com.example.playlist_maker_android_gedievkarim
+package com.example.playlist_maker_android_gedievkarim.ui.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.playlist_maker_android_gedievkarim.ui.search.SearchScreen
+import com.example.playlist_maker_android_gedievkarim.ui.setting.SettingsScreen
+import com.example.playlist_maker_android_gedievkarim.ui.MainScreen
 
 @Composable
 fun PlaylistHost(

@@ -1,6 +1,5 @@
-package com.example.playlist_maker_android_gedievkarim
+package com.example.playlist_maker_android_gedievkarim.ui
 
-import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -30,6 +29,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.playlist_maker_android_gedievkarim.ui.navigation.PlaylistHost
+import com.example.playlist_maker_android_gedievkarim.R
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {

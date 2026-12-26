@@ -1,4 +1,4 @@
-package com.example.playlist_maker_android_gedievkarim
+package com.example.playlist_maker_android_gedievkarim.ui.setting
 
 import android.content.Intent
 import android.net.Uri
@@ -34,6 +34,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.example.playlist_maker_android_gedievkarim.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

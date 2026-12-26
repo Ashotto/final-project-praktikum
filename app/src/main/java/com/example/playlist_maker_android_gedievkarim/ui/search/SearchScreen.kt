@@ -1,4 +1,4 @@
-package com.example.playlist_maker_android_gedievkarim
+package com.example.playlist_maker_android_gedievkarim.ui.search
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -29,6 +29,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.example.playlist_maker_android_gedievkarim.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

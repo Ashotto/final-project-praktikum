@@ -1,0 +1,24 @@
+package com.example.playlist_maker_android_gedievkarim.data.network
+
+import com.example.playlist_maker_android_gedievkarim.data.NetworkClient
+import com.example.playlist_maker_android_gedievkarim.data.dto.TracksSearchRequest
+import com.example.playlist_maker_android_gedievkarim.data.dto.TracksSearchResponse
+import com.example.playlist_maker_android_gedievkarim.domain.api.TracksRepository
+import com.example.playlist_maker_android_gedievkarim.domain.model.Track
+
+class TracksRepositoryImpl(private val networkClient: NetworkClient) : TracksRepository {
+
+    override fun searchTracks(expression: String): List<Track> {
+        val response = networkClient.doRequest(TracksSearchRequest(expression))
+        if (response.resultCode == 200) {
+            return (response as TracksSearchResponse).results.map {
+                val seconds = it.trackTimeMillis / 1000
+                val minutes = seconds / 60
+                val trackTime = "%02d".format(minutes) + ":" + "%02d".format(seconds - minutes * 60)
+                Track(it.id, it.trackName, it.artistName, trackTime)
+            }
+        } else {
+            return emptyList()
+        }
+    }
+}
